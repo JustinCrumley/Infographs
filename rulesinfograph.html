@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Automation Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .chart-container-tall {
+             position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#073B4C',
+                        'secondary': '#118AB2',
+                        'accent': '#06D6A0',
+                        'highlight': '#FFD166',
+                        'danger': '#FF6B6B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-primary">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-5xl font-black text-primary mb-2">The Automation Advantage</h1>
+            <p class="text-xl text-secondary font-medium">How Rules are Reshaping Accounting & Bookkeeping</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <section class="lg:col-span-3 bg-danger text-white rounded-lg shadow-xl p-8 text-center">
+                <p class="text-2xl font-semibold">Manual bookkeeping tasks consume, on average,</p>
+                <p class="text-8xl font-black my-4">10-15</p>
+                <p class="text-3xl font-semibold">hours per week for small businesses.</p>
+            </section>
+
+            <section class="lg:col-span-3 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-center text-primary mb-8">From Clicks to 'OK': The Automation Flow</h2>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
+                    
+                    <div class="md:col-span-2 border-4 border-danger/50 p-6 rounded-lg bg-red-50 h-full">
+                        <h3 class="text-2xl font-bold text-danger mb-4 text-center">The Old Way: Manual Entry</h3>
+                        <ul class="space-y-3 list-decimal list-inside text-gray-700">
+                            <li>Get bank statement line item.</li>
+                            <li>Create new transaction.</li>
+                            <li>Manually enter Payee.</li>
+                            <li>Manually select Category.</li>
+                            <li>Manually enter Amount & Tax.</li>
+                            <li>Click Save.</li>
+                            <li class="font-bold">Repeat 100+ times.</li>
+                        </ul>
+                    </div>
+
+                    <div class="flex items-center justify-center text-6xl text-gray-400 h-full">
+                        <span class="hidden md:block">→</span>
+                        <span class="block md:hidden text-4xl">↓</span>
+                    </div>
+
+                    <div class="md:col-span-2 border-4 border-accent/50 p-6 rounded-lg bg-green-50 h-full">
+                        <h3 class="text-2xl font-bold text-accent mb-4 text-center">The New Way: Rule-Based</h3>
+                        <ul class="space-y-3 list-decimal list-inside text-gray-700">
+                            <li>Bank feed imports transaction.</li>
+                            <li>Rule matches Payee (e.g., "Staples").</li>
+                            <li>Auto-fills Category ("Office Supplies").</li>
+                            <li>Auto-fills Tax Code.</li>
+                            <li class="font-bold">User reviews & clicks 'OK'.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lg:col-span-3 text-center my-4">
+                <h2 class="text-4xl font-extrabold text-primary">The Impact: By the Numbers</h2>
+                <p class="text-lg text-secondary mt-2">Automation rules, like bank categorization and recurring invoices, fundamentally change the time-cost equation of bookkeeping. The savings are not incremental; they are transformative.</p>
+            </section>
+
+            <section class="md:col-span-1 lg:col-span-1 bg-secondary text-white rounded-lg shadow-xl p-8 text-center flex flex-col justify-center items-center h-full min-h-[300px]">
+                <p class="text-2xl font-medium">Up to</p>
+                <p class="text-8xl font-black my-2">80%</p>
+                <p class="text-2xl font-medium">Reduction in Manual Data Entry Time</p>
+            </section>
+
+            <section class="md:col-span-1 lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-primary text-center mb-2">Task Time: Before vs. After</h3>
+                <p class="text-gray-600 text-center mb-4">This chart shows the relative time spent to process 100 transactions, comparing a fully manual method versus using automation rules for categorization.</p>
+                <div class="chart-container">
+                    <canvas id="donutChart"></canvas>
+                </div>
+            </section>
+
+            <section class="lg:col-span-3 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-primary text-center mb-2">Average Time Saved by Feature</h3>
+                <p class="text-gray-600 text-center mb-4">Different automation features tackle different bottlenecks. Bank rules, which auto-categorize daily transactions, and recurring invoices show the most dramatic time savings.</p>
+                <div class="chart-container-tall">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </section>
+
+            <section class="lg:col-span-3 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-center text-primary mb-6">From the Users: 'A Game-Changer'</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-accent">
+                        <blockquote class="text-lg text-primary italic">"What used to take me 2 hours of manual reconciliation now takes 20 minutes of review. Bank rules in my accounting software are a lifesaver."</blockquote>
+                        <cite class="text-gray-500 not-italic block mt-2">- Small Business Owner</cite>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-accent">
+                        <blockquote class="text-lg text-primary italic">"The real saving isn't just entry time, it's the 80% reduction in errors. Fixing a miscategorized expense costs 10x the time of entering it right."</blockquote>
+                        <cite class="text-gray-500 not-italic block mt-2">- Professional Bookkeeper</cite>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-highlight">
+                        <blockquote class="text-lg text-primary italic">"I save 3 hours a month just from recurring invoices. It's completely set-it-and-forget-it and our cash flow is more predictable."</blockquote>
+                        <cite class="text-gray-500 not-italic block mt-2">- Freelancer</cite>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-highlight">
+                        <blockquote class="text-lg text-primary italic">"Auto-populating vendor info and categories means I just hit 'Tab' and 'Enter'. 90% of my AP transactions are now one-click."</blockquote>
+                        <cite class="text-gray-500 not-italic block mt-2">- AP Clerk</cite>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lg:col-span-1 bg-primary text-white rounded-lg shadow-md p-6 h-full">
+                <h3 class="text-2xl font-bold text-center mb-4">More Than Just Time</h3>
+                <p class="text-gray-300 mb-6">The benefits extend beyond the stopwatch:</p>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-3xl mr-3 text-accent">✅</span>
+                        <span class="text-lg"><strong>Drastic Error Reduction</strong><br><span class="text-gray-300 text-sm">Eliminates manual typos and categorization mistakes.</span></span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-3xl mr-3 text-accent">📊</span>
+                        <span class="text-lg"><strong>Real-Time Financial Data</strong><br><span class="text-gray-300 text-sm">Books are always up-to-date, not weeks behind.</span></span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-3xl mr-3 text-accent">💡</span>
+                        <span class="text-lg"><strong>Improved Cash Flow Visibility</strong><br><span class="text-gray-300 text-sm">See accurate cash positions at a glance.</span></span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-3xl mr-3 text-accent">🧘</span>
+                        <span class="text-lg"><strong>Reduced Cognitive Load</strong><br><span class="text-gray-300 text-sm">Frees mental energy for analysis, not data entry.</span></span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-primary text-center mb-2">The Future: AI-Driven Automation</h3>
+                <p class="text-gray-600 text-center mb-4">Current rules are just the beginning. AI is projected to take automation from 'rule-based' to 'learning-based,' automating over 90% of routine bookkeeping tasks by 2028.</p>
+                <div class="chart-container">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center p-8 mt-10 text-gray-500 text-sm border-t border-gray-300">
+            <p>This is an infographic based on synthesized data from industry reports, user reviews, and case studies related to major accounting platforms.</p>
+            <p>All statistics are illustrative estimates of time savings reported by users and vendors.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+
+            const universalTooltipCallback = {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            };
+
+            const ctxDonut = document.getElementById('donutChart')?.getContext('2d');
+            if (ctxDonut) {
+                new Chart(ctxDonut, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Manual Entry Time (Before)', 'Review Time (With Rules)'],
+                        datasets: [{
+                            label: 'Time in Minutes (for 100 txns)',
+                            data: [120, 20],
+                            backgroundColor: [
+                                '#FF6B6B',
+                                '#06D6A0'
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            tooltip: {
+                                callbacks: universalTooltipCallback
+                            }
+                        }
+                    }
+                });
+            }
+            
+            const ctxBar = document.getElementById('barChart')?.getContext('2d');
+            if (ctxBar) {
+                new Chart(ctxBar, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            ['Bank Rule', 'Categorization'], 
+                            ['AP Invoice', 'Processing'], 
+                            ['Expense Report', 'Entry'], 
+                            ['Recurring', 'Invoices']
+                        ],
+                        datasets: [{
+                            label: '% Time Saved',
+                            data: [83, 60, 75, 95],
+                            backgroundColor: [
+                                '#118AB2',
+                                '#06D6A0',
+                                '#FFD166',
+                                '#073B4C'
+                            ],
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 100,
+                                grid: {
+                                    display: false
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: universalTooltipCallback
+                            }
+                        }
+                    }
+                });
+            }
+            
+            const ctxLine = document.getElementById('lineChart')?.getContext('2d');
+            if (ctxLine) {
+                new Chart(ctxLine, {
+                    type: 'line',
+                    data: {
+                        labels: ['2022', '2024', '2026', '2028'],
+                        datasets: [{
+                            label: '% of Routine Tasks Automated by AI',
+                            data: [30, 45, 75, 90],
+                            borderColor: '#073B4C',
+                            backgroundColor: '#073B4C20',
+                            fill: true,
+                            tension: 0.2,
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#073B4C'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%'
+                                    }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            },
+                            tooltip: {
+                                callbacks: universalTooltipCallback
+                            }
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
+
